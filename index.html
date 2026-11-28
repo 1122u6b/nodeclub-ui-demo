@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D&amp;J Studio — 数字权益、AI 订阅卡密与算力额度自动交付平台</title>
+  <meta name="description" content="D&J Studio (NodeClub) 提供 ChatGPT Plus 菲区半价 CDK、Muse 词元算力包、Claude Pro 原生订阅、开发者直连 API 令牌及 Tibo 重置日历与雷达实时监控。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131B17'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23F8F6F1' font-family='monospace' font-weight='bold' font-size='12'%3ED%26J%3C/text%3E%3C/svg%3E" />
+
+  <!-- Curated Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Core Vanilla CSS Design System & Motion -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphic Editorial Header (Fixes Nav Order: 首页 First!) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup" data-nav="home" id="header-brand-link">
+        <span class="brand-mark">D&amp;J</span>
+        <span>D&amp;J Studio</span>
+        <span class="brand-sub">ATELIER</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-link active" data-nav="home" id="nav-home">首页</button>
+        <button type="button" class="nav-link" data-nav="products" id="nav-products">资源大厅</button>
+        <button type="button" class="nav-link" data-nav="guest-orders" id="nav-guest">游客查单</button>
+        <button type="button" class="nav-link" data-nav="blog" id="nav-blog">专栏指南</button>
+        <button type="button" class="nav-link" data-nav="notice" id="nav-notice">系统公告</button>
+        <button type="button" class="nav-link" data-nav="about" id="nav-about">关于</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="header-cmd-btn" aria-label="全局检索">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>快速检索商品或界面</span>
+          <span class="kbd-chip">⌘K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="切换深浅主题（无黑紫渐变）" aria-label="切换主题"></button>
+
+        <button type="button" class="icon-btn" id="header-cart-btn" title="打开购物袋" aria-label="购物袋">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge-count" id="header-cart-badge">2</span>
+        </button>
+
+        <button type="button" class="btn btn-ink btn-sm btn-pill" data-nav="auth" id="header-login-btn">
+          通行证 / 中心
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Stage -->
+  <main class="main-content" id="app-stage"></main>
+
+  <!-- Warm Stone Editorial Footer (Replaces Lavender-Grey Footer) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-lockup" style="margin-bottom:10px;">
+            <span class="brand-mark">D&amp;J</span>
+            <span>D&amp;J Studio</span>
+          </div>
+          <p style="font-size:0.85rem;color:var(--ink-muted);max-width:34ch;line-height:1.68;">
+            面向开发者与数字创作者的高标准自动发卡与算力监控平台。卡密、授权、代充与 Tibo 重置雷达一站打通。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>核心货架</h4>
+          <div class="footer-links">
+            <button type="button" data-nav="products">资源大厅（全部现货）</button>
+            <button type="button" data-nav="product-detail">ChatGPT Plus 半价 CDK</button>
+            <button type="button" data-nav="reseller">B2B 分销商控制台</button>
+            <button type="button" data-nav="me">会员钱包与 API 密钥</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>服务与工具</h4>
+          <div class="footer-links">
+            <button type="button" data-nav="guest-orders">游客订单与卡密提取</button>
+            <button type="button" data-nav="notice">系统运行状态与公告</button>
+            <button type="button" data-nav="blog">专栏实操教程</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>合规与条款</h4>
+          <div class="footer-links">
+            <button type="button" data-nav="about">关于平台与 SLA 标准</button>
+            <button type="button" data-nav="about">服务条款与退款红线</button>
+            <button type="button" data-nav="about">隐私保护声明</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;font-size:0.78rem;color:var(--ink-muted);">
+        <span>© 2026 D&amp;J Studio (nodeclub.top) · UI Redesign Interactive Mockup</span>
+        <span class="mono">简体中文 · 繁體中文 · English</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Backdrop -->
+  <div class="backdrop" id="global-backdrop"></div>
+
+  <!-- Slide-Over Quick Cart Drawer -->
+  <aside class="drawer-panel" id="cart-drawer" aria-label="购物袋抽屉">
+    <div style="padding:20px 22px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-size:1.02rem;">购物袋预览</strong>
+      <button type="button" class="icon-btn" data-close-overlay aria-label="关闭">✕</button>
+    </div>
+    <div id="cart-drawer-body" style="flex:1;overflow-y:auto;padding:8px 22px;"></div>
+    <div id="cart-drawer-foot" style="padding:18px 22px;border-top:1px solid var(--border-subtle);background:var(--bg-subtle);"></div>
+  </aside>
+
+  <!-- ⌘K Global Search & Jump Modal -->
+  <div class="modal-dialog" id="cmd-modal" role="dialog" aria-label="全局快速检索">
+    <div style="padding:14px 16px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:10px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="cmd-search-input" style="flex:1;border:none;background:transparent;outline:none;font-size:0.94rem;" placeholder="输入关键词搜索商品，或直接点击下方全部 13 个界面..." />
+      <button type="button" class="kbd-chip" data-close-overlay>ESC</button>
+    </div>
+    <div id="cmd-results" style="max-height:380px;overflow-y:auto;padding:10px;"></div>
+  </div>
+
+  <!-- Interactive Plus 50% Eligibility Pre-Check Modal -->
+  <div class="modal-dialog" id="precheck-modal" role="dialog" aria-label="半价资格核验">
+    <div style="padding:22px 24px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <span class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:700;">ELIGIBILITY PRE-CHECK</span>
+        <h3 style="font-size:1.1rem;font-weight:800;">菲律宾区 Plus 50% 首期资格预检台</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close-overlay>✕</button>
+    </div>
+    <div style="padding:22px 24px;">
+      <p style="font-size:0.85rem;color:var(--ink-secondary);margin-bottom:12px;line-height:1.6;">
+        登录目标 ChatGPT 网页版后打开 <code class="mono" style="background:var(--bg-subtle);padding:2px 6px;border-radius:4px;">chatgpt.com/api/auth/session</code>，将完整 JSON 粘贴至下方（仅内存态单次校验，不落盘）：
+      </p>
+      <textarea class="input-field mono" style="height:96px;padding:12px;font-size:0.78rem;resize:none;">{"user":{"email":"demo.user@gmail.com","plan":"free","promo_ph_50_eligible":true}}</textarea>
+      <div id="precheck-result-box" style="display:none;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-secondary" data-close-overlay>取消</button>
+        <button type="button" class="btn btn-primary" id="run-precheck-btn">立即检测账号资格</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before / After UI Audit Checklist Modal -->
+  <div class="modal-dialog" id="audit-modal" style="width:min(680px,94vw);" role="dialog" aria-label="原站问题与改版方案对照">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <span class="mono" style="font-size:0.72rem;color:var(--gold);font-weight:700;">FRONTEND UX AUDIT</span>
+        <h3 style="font-size:1.1rem;font-weight:800;">nodeclub.top 原站诊断 vs 本次高级感改版方案</h3>
+      </div>
+      <button type="button" class="icon-btn" data-close-overlay>✕</button>
+    </div>
+    <div id="audit-modal-list" style="padding:20px 24px;display:grid;gap:12px;max-height:66vh;overflow-y:auto;"></div>
+  </div>
+
+  <!-- Toast Notification Rack -->
+  <div class="toast-rack" id="toast-rack"></div>
+
+  <!-- Floating Bottom 13-Screen Inspector Dock (For Instant Browser Preview) -->
+  <div class="demo-dock" aria-label="全界面快速预览切换栏">
+    <button type="button" class="dock-chip" style="background:var(--gold-soft);color:var(--gold);" id="dock-audit-btn" title="查看原站诊断对比">
+      📋 改版诊断
+    </button>
+    <div class="dock-scroll" id="dock-screens-scroll"></div>
+    <button type="button" class="dock-chip" style="background:var(--bg-subtle);border:1px solid var(--border-default);" id="dock-theme-btn">
+      🌙 切换暖碳翡翠
+    </button>
+  </div>
+
+  <!-- Classic Deferred Scripts (Works on file://, GitHub Pages, and HTTP Server!) -->
+  <script defer src="js/mock-data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

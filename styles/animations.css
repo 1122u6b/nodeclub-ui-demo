@@ -1,0 +1,207 @@
+/* ==========================================================================
+   D&J Studio (NodeClub) — Motion & Micro-Interactions System
+   Hardware-accelerated transforms & spring physics
+   ========================================================================== */
+
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes scanLine {
+  0%, 100% {
+    top: 10%;
+    opacity: 0.25;
+  }
+  50% {
+    top: 86%;
+    opacity: 0.85;
+  }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatCardA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3.5deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(-2.5deg); }
+}
+
+@keyframes floatCardB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(2.5deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(3.5deg); }
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.view-stage {
+  animation: viewEnter 0.48s var(--ease-out-expo) both;
+}
+
+.stagger {
+  animation: staggerRise 0.56s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Live Status Dot with Ripple */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: pulseRing 2.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+.live-dot.amber {
+  background: var(--gold);
+}
+.live-dot.amber::after {
+  border-color: var(--gold);
+}
+
+/* Interactive Specular Foil Card Tilt */
+.foil-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring);
+  will-change: transform;
+}
+.foil-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+.foil-tilt:hover::after {
+  opacity: 1;
+}
+
+/* Interactive Button Micro-Lift & Sheen */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s var(--ease-spring),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: translateX(-150%) skewX(-18deg);
+}
+.btn-primary:hover::after {
+  animation: shimmerSweep 0.85s var(--ease-out-expo);
+}
+
+/* Animated Progress / Meter Fill */
+.meter-fill {
+  transform-origin: left center;
+  animation: barGrow 0.85s var(--ease-out-expo) both;
+}
+
+/* CDK Blur-to-Crisp Reveal */
+.cdk-code-secret {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.42s var(--ease-out-expo), letter-spacing 0.35s var(--ease-out-expo);
+}
+.cdk-code-secret.revealed {
+  filter: blur(0);
+  user-select: all;
+  letter-spacing: 0.04em;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

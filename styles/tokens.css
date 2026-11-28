@@ -1,0 +1,212 @@
+/* ==========================================================================
+   D&J Studio (NodeClub) — Design System Tokens
+   Aesthetic Direction: Editorial Warm Alabaster & Botanical Emerald / Brass
+   Zero black-purple gradients. Crisp financial-grade clarity & tactile warmth.
+   ========================================================================== */
+
+:root {
+  /* Surface Palette — Warm Limestone & Crisp Paper */
+  --bg-canvas: hsl(42, 23%, 96%);       /* #F8F6F1 */
+  --bg-surface: hsl(0, 0%, 100%);       /* #FFFFFF */
+  --bg-subtle: hsl(40, 20%, 93%);       /* #F1EEE7 */
+  --bg-muted: hsl(38, 16%, 88.5%);      /* #E6E2D9 */
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-inverse: hsl(155, 16%, 10%);     /* #151D19 */
+
+  /* Typography Ink — Deep Forest-Tinted Obsidian */
+  --ink-primary: hsl(152, 16%, 9%);     /* #131B17 */
+  --ink-secondary: hsl(150, 7%, 29%);   /* #454F49 */
+  --ink-muted: hsl(148, 5%, 46%);       /* #707B75 */
+  --ink-faint: hsl(146, 5%, 62%);       /* #99A29D */
+  --ink-on-accent: hsl(42, 30%, 98%);   /* #FCFBF8 */
+
+  /* Primary Brand Accent — Botanical Emerald / Verdigris */
+  --accent: hsl(163, 73%, 24%);         /* #116A50 */
+  --accent-hover: hsl(163, 78%, 19%);   /* #0B5640 */
+  --accent-soft: hsla(163, 73%, 24%, 0.09);
+  --accent-medium: hsla(163, 73%, 24%, 0.18);
+
+  /* Secondary Warm Accent — Burnished Amber / Ochre */
+  --gold: hsl(34, 76%, 39%);            /* #AF6E18 */
+  --gold-soft: hsla(34, 76%, 39%, 0.11);
+  --gold-medium: hsla(34, 76%, 39%, 0.22);
+
+  /* Semantic Status Colors */
+  --success: hsl(156, 68%, 28%);
+  --success-soft: hsla(156, 68%, 28%, 0.10);
+  --warning: hsl(32, 82%, 40%);
+  --warning-soft: hsla(32, 82%, 40%, 0.12);
+  --danger: hsl(6, 68%, 45%);
+  --danger-soft: hsla(6, 68%, 45%, 0.10);
+  --info: hsl(196, 68%, 32%);
+  --info-soft: hsla(196, 68%, 32%, 0.10);
+
+  /* Hairlines & Structural Borders (Neutral stone, never neon) */
+  --border-subtle: rgba(20, 27, 23, 0.075);
+  --border-default: rgba(20, 27, 23, 0.12);
+  --border-strong: rgba(20, 27, 23, 0.22);
+  --focus-ring: hsla(163, 73%, 24%, 0.24);
+
+  /* Layered Ambient Shadows */
+  --shadow-xs: 0 1px 2px rgba(18, 24, 20, 0.04);
+  --shadow-sm: 0 6px 18px -8px rgba(18, 24, 20, 0.07), 0 1px 3px rgba(18, 24, 20, 0.04);
+  --shadow-md: 0 16px 36px -14px rgba(18, 24, 20, 0.10), 0 2px 6px rgba(18, 24, 20, 0.04);
+  --shadow-lg: 0 28px 60px -20px rgba(18, 24, 20, 0.15), 0 4px 12px rgba(18, 24, 20, 0.05);
+  --shadow-float: 0 24px 48px -12px rgba(15, 22, 18, 0.18);
+
+  /* Typography Families */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Container Widths */
+  --container-max: 1260px;
+  --header-height: 68px;
+}
+
+/* ==========================================================================
+   Dark Theme — Anodized Warm Carbon & Mineral Jade (Zero Purple!)
+   ========================================================================== */
+[data-theme="dark"] {
+  --bg-canvas: hsl(150, 9%, 6.5%);      /* #0F1210 */
+  --bg-surface: hsl(150, 8%, 10%);      /* #171B19 */
+  --bg-subtle: hsl(150, 7%, 13.5%);     /* #202522 */
+  --bg-muted: hsl(150, 6%, 17.5%);      /* #2A302C */
+  --bg-elevated: rgba(23, 27, 25, 0.86);
+  --bg-inverse: hsl(42, 24%, 94%);
+
+  --ink-primary: hsl(42, 22%, 94%);     /* #F3F0EA */
+  --ink-secondary: hsl(40, 10%, 73%);   /* #C0BCB3 */
+  --ink-muted: hsl(40, 6%, 54%);        /* #8F8B83 */
+  --ink-faint: hsl(40, 5%, 38%);        /* #66635D */
+  --ink-on-accent: hsl(152, 22%, 7%);   /* #0E1612 */
+
+  --accent: hsl(161, 60%, 46%);         /* #2FBBA0 / Mineral Jade */
+  --accent-hover: hsl(161, 64%, 53%);   /* #39CFAC */
+  --accent-soft: hsla(161, 60%, 46%, 0.13);
+  --accent-medium: hsla(161, 60%, 46%, 0.24);
+
+  --gold: hsl(37, 82%, 59%);            /* #EAA843 */
+  --gold-soft: hsla(37, 82%, 59%, 0.14);
+  --gold-medium: hsla(37, 82%, 59%, 0.26);
+
+  --success: hsl(156, 62%, 48%);
+  --success-soft: hsla(156, 62%, 48%, 0.14);
+  --warning: hsl(37, 86%, 58%);
+  --warning-soft: hsla(37, 86%, 58%, 0.15);
+  --danger: hsl(6, 76%, 60%);
+  --danger-soft: hsla(6, 76%, 60%, 0.15);
+  --info: hsl(192, 70%, 56%);
+  --info-soft: hsla(192, 70%, 56%, 0.14);
+
+  --border-subtle: rgba(243, 240, 234, 0.075);
+  --border-default: rgba(243, 240, 234, 0.13);
+  --border-strong: rgba(243, 240, 234, 0.24);
+  --focus-ring: hsla(161, 60%, 46%, 0.30);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 18px 40px -14px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 30px 68px -18px rgba(0, 0, 0, 0.72);
+  --shadow-float: 0 26px 54px -10px rgba(0, 0, 0, 0.76);
+}
+
+/* ==========================================================================
+   Base Reset & Editorial Typography Defaults
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+  position: relative;
+}
+
+/* Subtle tactile paper/anodized noise overlay for authentic surface depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-medium);
+  color: var(--ink-primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
